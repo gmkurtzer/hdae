@@ -25,9 +25,12 @@ the installer-managed `.hdae/` directory.
 - `STATUS.md` owns the resumable checkpoint.
 - `gates-todo/`, `gates-done/`, and `gates-deferred/` own gate lifecycle.
 
-The gate path is metadata: its directory is lifecycle state, its leading decimal
-is execution position, and its remaining filename is the gate name. Gate files
-must not duplicate those facts in identifiers, ordering fields, or gate indexes.
+The gate path is metadata: its lifecycle parent is state, the gate directory's
+leading decimal is execution position, and the remaining directory name is the
+gate name. `GATE.md` is the authoritative manifest. Optional nonempty `tests/`,
+`fixtures/`, `tools/`, `assets/`, `mockups/`, and `evidence/` directories hold
+gate-specific support material. Gate manifests must not duplicate path-derived
+facts in identifiers, ordering fields, or gate indexes.
 
 ## Invariants
 
@@ -37,6 +40,10 @@ must not duplicate those facts in identifiers, ordering fields, or gate indexes.
 - Automatic completion authority applies only to the confirmed batch.
 - Deferral records a reason and a condition for reconsideration.
 - Decimal positions are unique and unnecessary trailing zeros are forbidden.
+- Every gate directory contains `GATE.md`; optional gate directories are absent
+  unless they contain material.
+- Moving a gate between lifecycle states moves its complete directory without
+  changing the directory basename.
 - Every acceptance criterion has deterministic planned verification where
   practical; exceptions record why and use the most objective repeatable
   evidence available.

@@ -168,9 +168,10 @@ material issue activity after an acknowledgment makes it outstanding again.
 
 For actionable engineering issue feedback, inspect all HDAE gate lifecycle
 directories and avoid duplicate gates. Under the gate policy, use
-$hdae-development in Maintain mode to create the smallest traceable gate in
-hdae/gates-todo with deterministic acceptance evidence and the recorded review
-strategy. Never modify a gate in gates-done. Always create a dedicated working
+$hdae-development in Maintain mode to create the smallest traceable gate
+directory in hdae/gates-todo with its authoritative GATE.md, deterministic
+acceptance evidence, and the recorded review strategy. Never modify a gate in
+gates-done. Always create a dedicated working
 branch intended for a new pull request; never offer the current branch. Record
 the source issue or PR in the gate, and require the new pull request to reference
 it. After the pull request exists, add reciprocal comments linking it from the

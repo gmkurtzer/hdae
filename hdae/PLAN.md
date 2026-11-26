@@ -2,13 +2,15 @@
 
 ## Planning model
 
-The numerically sorted gate files are the execution plan. New gates receive the
-next integer position or a decimal midpoint when inserted between existing
-gates. Existing gates are never renumbered merely to make space.
+The numerically sorted gate directories are the execution plan. New gates
+receive the next integer position or a decimal midpoint when inserted between
+existing gates. Existing gates are never renumbered merely to make space.
 
-Each gate contains its own scope, tasks, criteria, evidence, decisions, and
-remaining work. This file records only project-wide planning rules and strategy;
-it does not duplicate the gate list or lifecycle state.
+Each gate's `GATE.md` contains its scope, tasks, criteria, evidence, decisions,
+and remaining work. Optional nonempty subdirectories hold gate-specific tests,
+fixtures, tools, assets, mockups, and evidence. This file records only
+project-wide planning rules and strategy; it does not duplicate the gate list
+or lifecycle state.
 
 ## Current strategy
 

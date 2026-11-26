@@ -162,25 +162,31 @@ resuming durable project work.
 
 ## Maintain the filesystem gate ledger
 
-Every approved gate must have one authoritative Markdown file under the
-project's root `hdae/` directory. The directory is lifecycle state:
+Every approved gate must have one authoritative directory under the project's
+root `hdae/` directory. Its required `GATE.md` is the gate manifest. The
+lifecycle parent is state:
 `gates-todo/` contains open work, `gates-done/` contains passed gates closed by
 human review or confirmed batch delegation, and `gates-deferred/` contains
-intentionally postponed gates. The leading decimal filename component is
-execution position. Do not duplicate path-derived lifecycle or order in gate
-indexes or metadata fields.
+intentionally postponed gates. Name each gate directory
+`<decimal-position>-<short-slug>/`; its leading decimal component is execution
+position. Do not duplicate path-derived lifecycle or order in gate indexes or
+metadata fields.
 
 Keep completed work, remaining work, criteria, verification plan, evidence,
-decisions, limitations, and review policy in that gate file. A technically
-passed gate remains in `gates-todo/` until it reaches its confirmed review
-boundary: explicit human acceptance for a checkpoint gate or automatic closure
-for a delegated gate. Every file in `gates-done/` is a locked historical
-record: never edit, rename, reorder, or delete it. If later work is needed,
+decisions, limitations, and review policy in `GATE.md`. A gate may also contain
+nonempty `tests/`, `fixtures/`, `tools/`, `assets/`, `mockups/`, and `evidence/`
+directories when gate-specific material needs them; never create empty optional
+directories. Put permanent regression tests in the project's normal test suite
+and shared tools outside individual gates. A technically passed gate remains in
+`gates-todo/` until it reaches its confirmed review boundary: explicit human
+acceptance for a checkpoint gate or automatic closure for a delegated gate.
+Every directory in `gates-done/` is a locked historical record: never edit,
+rename, reorder, or delete it or anything inside it. If later work is needed,
 create a new gate. Only an explicit human direction may reopen a closed gate;
-move the unchanged file to `gates-todo/` before making any modification.
-Move a gate to `gates-deferred/` only with the reason and return condition
-recorded; move it back to `gates-todo/` when reactivated. Read the gate-ledger
-procedure and shell commands in
+move the unchanged directory to `gates-todo/` before making any modification.
+Move the whole gate directory to `gates-deferred/` only with the reason and
+return condition recorded; move it back to `gates-todo/` when reactivated. Read
+the gate-ledger procedure and shell commands in
 [references/hdae-method.md](references/hdae-method.md) before creating,
 inserting, selecting, deferring, completing, or migrating gates.
 
@@ -253,7 +259,7 @@ by `mktemp`, including on interruption or a failed comparison.
 When creating each gate, ask whether its work belongs on the current branch or
 on a dedicated branch intended for a pull request. Do not ask again when the
 human has already made an explicit choice that covers that exact gate. Record
-the choice in the gate file before implementation, including the working
+the choice in the gate manifest before implementation, including the working
 branch, intended base branch when relevant, and whether a pull request is
 intended.
 
@@ -275,7 +281,7 @@ reviewable issue fix. Do not put unrelated gates or issues on the same branch or
 pull request. Combine related issues into one gate and pull request only when
 they share the same root cause or inseparable change and verification set;
 record that relationship and the reason separate delivery would be misleading
-or unsafe in the gate.
+or unsafe in the gate manifest.
 
 Under an automatic-management or proactive-remediation policy, local commits
 are not delivery and do not complete the gate. Finish the loop by pushing the
@@ -465,8 +471,8 @@ assessing the project process.
    the gate complete because its main code path works.
 9. Reconcile source, generated, vendored, and installed copies when relevant;
    inspect documentation, repository state, commits, and temporary artifacts.
-10. Update the gate file's completed work, remaining work, evidence, decisions,
-    limitations, review policy and outcome, and exact next action, plus
+10. Update the gate manifest's completed work, remaining work, evidence,
+    decisions, limitations, review policy and outcome, and exact next action, plus
     `STATUS.md`.
 11. At a checkpoint gate, present the completion summary and stop for human
     review. At a delegated gate, move it to `gates-done/` only after it passes,

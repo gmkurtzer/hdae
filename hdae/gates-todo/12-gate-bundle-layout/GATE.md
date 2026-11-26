@@ -1,0 +1,93 @@
+# Gate bundle layout
+
+## Goal
+
+Make every HDAE gate a self-contained lifecycle directory with one required
+`GATE.md` manifest and optional gate-local supporting material.
+
+## Approved scope
+
+- Replace gate Markdown files with `<decimal-position>-<slug>/GATE.md` bundles.
+- Allow optional nonempty `tests/`, `fixtures/`, `tools/`, `assets/`,
+  `mockups/`, and `evidence/` directories inside a gate.
+- Update HDAE and PR/issue-review instructions, examples, and shell commands.
+- Add deterministic repository validation for the gate bundle contract.
+- Migrate every current gate while preserving completed manifest contents.
+- Update project architecture, plan, and checkpoint paths.
+
+## Non-goals
+
+- Require empty optional directories.
+- Store reusable project-wide tools or permanent regression tests in a gate.
+- Add generated gate indexes or duplicate lifecycle/order metadata.
+- Change the meaning, status, scope, or evidence of existing gates.
+- Accept or otherwise close Gate 11.
+- Push changes.
+
+## Completed work
+
+- [x] Confirmed the bundle model and optional directory names with the human.
+- [x] Confirmed work remains on the current `main` branch.
+- [ ] Define and document the gate bundle contract.
+- [ ] Migrate the existing ledger without changing completed manifest contents.
+- [ ] Add deterministic bundle validation.
+- [ ] Update all affected skills and project-control documents.
+- [ ] Run complete verification and record evidence.
+
+## Remaining work
+
+- Implement, verify, and present this gate at its checkpoint.
+
+## Acceptance criteria
+
+- Every gate under `hdae/gates-todo/`, `hdae/gates-done/`, and
+  `hdae/gates-deferred/` is a `<decimal-position>-<slug>/` directory containing
+  exactly one required regular file named `GATE.md`.
+- Gate bundles may contain only the optional `tests/`, `fixtures/`, `tools/`,
+  `assets/`, `mockups/`, and `evidence/` directories, and none may be empty.
+- Lifecycle moves move the whole gate directory without changing its basename.
+- Numeric listing, earliest-todo selection, insertion, and next-integer shell
+  procedures operate on gate directories, including an empty todo lifecycle.
+- Existing completed gate manifest contents are unchanged by migration.
+- Permanent project regression tests remain in the project's normal test tree;
+  gate-local tests and tools are used only for gate-specific support.
+- Deterministic gate-layout validation, installer tests, skill validation,
+  canonical/installed comparison, and `git diff --check` pass.
+
+## Verification plan
+
+- Run the permanent gate-layout validator against the repository ledger and
+  temporary valid and invalid bundle fixtures; expect success only for valid
+  layouts.
+- Compare every migrated `GATE.md` with its pre-migration blob from `HEAD`;
+  expect byte-for-byte equality for Gates 1 through 11.
+- Exercise the documented list, earliest-todo, and next-integer commands;
+  expect numeric order, Gate 11 as earliest todo, and `13` as the next integer.
+- Parse both skill frontmatters, compare canonical and installed skill trees,
+  run `make check`, and run `git diff --check`; expect all to pass.
+
+## Evidence
+
+Pending implementation.
+
+## Decisions and limitations
+
+- `GATE.md` is the single authoritative gate manifest.
+- Optional directories are created only when they contain committed material.
+- This human-directed repository-wide schema migration may relocate locked
+  completed manifests, but it must not alter their contents or meaning.
+
+## Delivery strategy
+
+- Working branch: current `main` branch.
+- Intended base: not applicable.
+- Pull request: not intended.
+- Planned commits: gate bundle schema, migration, and validation; final
+  documentation, synchronized skills, and evidence.
+- Actual commits: pending.
+
+## Review policy and outcome
+
+Checkpoint review because this changes the durable gate format and relocates
+locked historical records. Technical passage does not close this gate without
+human acceptance.

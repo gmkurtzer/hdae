@@ -131,9 +131,10 @@ item to avoid a duplicate. Never modify a gate in `gates-done/`; new feedback
 after a closed gate requires a new gate.
 
 When the saved gate policy authorizes creation, use `$hdae-development` in
-Maintain mode to create the smallest gate in `hdae/gates-todo/`. Trace it to the
-issue and record the goal, scope and non-goals, dependencies, deterministic
-acceptance evidence, delivery strategy, review policy, and exact next action.
+Maintain mode to create the smallest gate directory in `hdae/gates-todo/` with
+its authoritative `GATE.md`. Trace it to the issue and record the goal, scope
+and non-goals, dependencies, deterministic acceptance evidence, delivery
+strategy, review policy, and exact next action.
 Create a dedicated branch intended for a new pull request and record the source
 issue or PR in the gate; never offer the current branch for this work. Name it
 `hdae/<descriptive-slug>` unless the saved policy specifies another prefix.
@@ -163,10 +164,11 @@ for that combined work and record why separate delivery would be misleading or
 unsafe.
 
 An issue-remediation pull request must contain the actual corrective deliverable
-defined by its gate, not only an HDAE gate file, status update, plan, or evidence
-report. Before pushing or opening the pull request, inspect its complete diff
-against the intended base and map the changed product, test, configuration, or
-documentation artifacts to every gate deliverable and acceptance criterion.
+defined by its gate, not only an HDAE gate manifest, status update, plan, or
+evidence report. Before pushing or opening the pull request, inspect its
+complete diff against the intended base and map the changed product, test,
+configuration, or documentation artifacts to every gate deliverable and
+acceptance criterion.
 Control-plane files under `hdae/` may accompany the fix but cannot substitute
 for it, unless the source issue itself is specifically about that HDAE material.
 If investigation finds actionable residual defects, create and execute their
