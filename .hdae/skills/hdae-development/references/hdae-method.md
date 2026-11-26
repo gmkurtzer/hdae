@@ -59,7 +59,8 @@ Link to authoritative material rather than duplicating it.
 
 ## Filesystem gate ledger
 
-Every approved gate has exactly one Markdown file. Use this root structure:
+Every approved gate has one directory with exactly one required manifest. Use
+this root structure:
 
 ```text
 hdae/
@@ -68,6 +69,14 @@ hdae/
 |-- PLAN.md
 |-- STATUS.md
 |-- gates-todo/
+|   `-- 1-project-foundation/
+|       |-- GATE.md
+|       |-- tests/       # optional and nonempty
+|       |-- fixtures/    # optional and nonempty
+|       |-- tools/       # optional and nonempty
+|       |-- assets/      # optional and nonempty
+|       |-- mockups/     # optional and nonempty
+|       `-- evidence/    # optional and nonempty
 |-- gates-done/
 `-- gates-deferred/
 ```
@@ -78,34 +87,44 @@ The path is authoritative metadata:
   passed but has not reached its confirmed closure boundary;
 - `gates-done/` means the gate passed and was either accepted at a checkpoint or
   closed under a human-confirmed batch delegation; and
-- `gates-deferred/` means the human intentionally postponed it and the file
+- `gates-deferred/` means the human intentionally postponed it and `GATE.md`
   records why and what should cause reconsideration.
 
-Files in `gates-done/` are locked historical records. Never edit, rename,
-reorder, or delete them. A correction, regression, or follow-up discovered
-after closure belongs in a new gate. A closed gate may be reopened only at the
-human's explicit direction: first move its unchanged file from `gates-done/` to
-`gates-todo/`, then record and perform the newly approved work there.
+Directories in `gates-done/` are locked historical records. Never edit, rename,
+reorder, or delete them or anything inside them. A correction, regression, or
+follow-up discovered after closure belongs in a new gate. A closed gate may be
+reopened only at the human's explicit direction: first move its unchanged
+directory from `gates-done/` to `gates-todo/`, then record and perform the newly
+approved work there.
 
-The filename is `<decimal-position>-<short-slug>.md`. Use integers for ordinary
-appends and a decimal midpoint for insertion. For example, insert `1.5-auth.md`
-between `1-foundation.md` and `2-api.md`; further insertions may use `1.25` or
-`1.75`. Use only digits and one decimal point, remove unnecessary trailing
-zeros, and never reuse a position. Do not add `id`, lifecycle, or order fields
-that repeat the path. If an open or deferred gate must be reordered, rename
-only that gate; never reorder a closed gate.
+The directory name is `<decimal-position>-<short-slug>`. Use integers for
+ordinary appends and a decimal midpoint for insertion. For example, insert
+`1.5-auth/` between `1-foundation/` and `2-api/`; further insertions may use
+`1.25` or `1.75`. Use only digits and one decimal point, remove unnecessary
+trailing zeros, and never reuse a position. Do not add `id`, lifecycle, or order
+fields that repeat the path. If an open or deferred gate must be reordered,
+rename only that whole gate directory; never reorder a closed gate.
+
+`GATE.md` is the single authoritative manifest. Create optional `tests/`,
+`fixtures/`, `tools/`, `assets/`, `mockups/`, and `evidence/` directories only
+when they contain gate-specific material. Do not create empty placeholders.
+Gate-local tests and tools support that gate's verification or investigation;
+permanent regression tests belong in the project's normal test suite, and
+reusable tools belong in a shared project location. Link files from `GATE.md`
+using relative paths and keep the manifest authoritative for conclusions,
+decisions, and criterion status.
 
 Run these commands from the repository root. List every gate in execution order:
 
 ```sh
-find hdae/gates-* -type f -name '*.md' -print |
+find hdae/gates-* -mindepth 1 -maxdepth 1 -type d -print |
     LC_ALL=C sort -t/ -k3,3n
 ```
 
 Find the earliest open gate:
 
 ```sh
-find hdae/gates-todo -type f -name '*.md' -print |
+find hdae/gates-todo -mindepth 1 -maxdepth 1 -type d -print |
     LC_ALL=C sort -t/ -k3,3n |
     sed -n '1p'
 ```
@@ -114,7 +133,7 @@ When appending a gate, derive the next integer from all lifecycle directories,
 not only `gates-todo/`. This still works when todo is empty:
 
 ```sh
-last=$(find hdae/gates-* -type f -name '*.md' -print |
+last=$(find hdae/gates-* -mindepth 1 -maxdepth 1 -type d -print |
     LC_ALL=C sort -t/ -k3,3n | tail -n 1)
 if [ -z "$last" ]; then
     next=1
@@ -127,16 +146,17 @@ printf '%s\n' "$next"
 ```
 
 For insertion, calculate a decimal strictly between the neighboring prefixes
-and confirm no gate already uses it before creating the file. Technical passage
-alone leaves a gate in `gates-todo/`. Move it to `gates-done/` only after human
-acceptance at a checkpoint or automatic closure authorized by the confirmed
-batch policy. Move it to `gates-deferred/` only after explicit deferral,
-retaining the same filename, and return it to `gates-todo/` when the recorded
-condition is met. Never use insertion or reordering as a reason to rename a
-locked gate in `gates-done/`; decimal positions allow new gates to be inserted
-without modifying closed records.
+and confirm no gate already uses it before creating the directory and its
+`GATE.md`. Technical passage alone leaves a gate in `gates-todo/`. Move the
+whole directory to `gates-done/` only after human acceptance at a checkpoint or
+automatic closure authorized by the confirmed batch policy. Move the whole
+directory to `gates-deferred/` only after explicit deferral, retaining the same
+basename, and return it to `gates-todo/` when the recorded condition is met.
+Never use insertion or reordering as a reason to rename a locked gate in
+`gates-done/`; decimal positions allow new gates to be inserted without
+modifying closed records.
 
-The gate body owns substantive information, not routing metadata:
+The `GATE.md` manifest owns substantive information, not routing metadata:
 
 ```markdown
 # <Gate name>

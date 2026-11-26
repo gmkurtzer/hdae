@@ -32,13 +32,11 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - [x] Migrate the existing ledger without changing completed manifest contents.
 - [x] Add deterministic bundle validation.
 - [x] Update all affected skills and project-control documents.
-- [ ] Synchronize the installed skill copy and run final verification.
+- [x] Synchronize the installed skill copy and run final verification.
 
 ## Remaining work
 
-- Obtain authorization to replace the stale installer-managed skill copy, then
-  synchronize it, run final verification, and present this gate at its
-  checkpoint.
+- Human checkpoint review and acceptance.
 
 ## Acceptance criteria
 
@@ -85,10 +83,15 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - `make check` passed shell syntax, ShellCheck, gate-layout fixtures, repository
   gate validation, and installer integration tests.
 - `git diff --check` passed.
-- Installed-copy synchronization stopped safely: `.hdae/skills` differs from
-  its manifest and requires explicit `--force` authorization. Each installed
-  file matches an older committed canonical version; no untraceable content was
-  found.
+- After confirming every differing installed file matched an older committed
+  canonical version, the human explicitly authorized forced synchronization;
+  `./install.sh --target /Users/gmk/git/hdae --all --copy --force` completed.
+- `diff -qr skills .hdae/skills` passed. Both `.agents/skills/` and
+  `.claude/skills/` contain the expected links to `.hdae/skills/`;
+  `.hdae/install.sh` is absent and `.hdae/manifest` has no `installer_copy`
+  field.
+- Ruby YAML parsed both canonical and installed skill frontmatters. The final
+  gate-layout validator, `make check`, and `git diff --check` all passed.
 
 ## Decisions and limitations
 
@@ -105,10 +108,11 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - Planned commits: gate bundle schema, migration, and validation; final
   documentation, synchronized skills, and evidence.
 - Actual commits: `e6d73d3` (gate bundle schema, ledger migration, permanent
-  validation, and documentation); final evidence commit pending.
+  validation, and documentation); `e203f86` (migration evidence); this commit
+  (installed-copy synchronization and final evidence).
 
 ## Review policy and outcome
 
 Checkpoint review because this changes the durable gate format and relocates
 locked historical records. Technical passage does not close this gate without
-human acceptance.
+human acceptance. All technical criteria passed; human acceptance is pending.
