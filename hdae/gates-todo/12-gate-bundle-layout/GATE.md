@@ -28,15 +28,17 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 
 - [x] Confirmed the bundle model and optional directory names with the human.
 - [x] Confirmed work remains on the current `main` branch.
-- [ ] Define and document the gate bundle contract.
-- [ ] Migrate the existing ledger without changing completed manifest contents.
-- [ ] Add deterministic bundle validation.
-- [ ] Update all affected skills and project-control documents.
-- [ ] Run complete verification and record evidence.
+- [x] Define and document the gate bundle contract.
+- [x] Migrate the existing ledger without changing completed manifest contents.
+- [x] Add deterministic bundle validation.
+- [x] Update all affected skills and project-control documents.
+- [ ] Synchronize the installed skill copy and run final verification.
 
 ## Remaining work
 
-- Implement, verify, and present this gate at its checkpoint.
+- Obtain authorization to replace the stale installer-managed skill copy, then
+  synchronize it, run final verification, and present this gate at its
+  checkpoint.
 
 ## Acceptance criteria
 
@@ -68,7 +70,25 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 
 ## Evidence
 
-Pending implementation.
+- Permanent gate-layout tests passed the valid bundle and rejected a flat gate
+  file, an empty optional directory, an unsupported directory, and duplicate
+  numeric positions; the repository ledger also passed.
+- Gates 1 through 11 matched their pre-migration Git blobs byte-for-byte after
+  relocation to `GATE.md`; Git recorded every historical relocation as a 100%
+  rename.
+- Documented discovery returned Gates 1 through 12 in numeric order, selected
+  Gate 11 as the earliest todo gate, and derived `13` as the next integer.
+- A temporary directory ledger sorted `1`, `1.5`, and `2` correctly; an empty
+  ledger derived `1` as its first position.
+- Ruby YAML parsed both canonical skill frontmatters. The standard skill
+  validator could not start because PyYAML is unavailable and made no changes.
+- `make check` passed shell syntax, ShellCheck, gate-layout fixtures, repository
+  gate validation, and installer integration tests.
+- `git diff --check` passed.
+- Installed-copy synchronization stopped safely: `.hdae/skills` differs from
+  its manifest and requires explicit `--force` authorization. Each installed
+  file matches an older committed canonical version; no untraceable content was
+  found.
 
 ## Decisions and limitations
 
@@ -84,7 +104,8 @@ Pending implementation.
 - Pull request: not intended.
 - Planned commits: gate bundle schema, migration, and validation; final
   documentation, synchronized skills, and evidence.
-- Actual commits: pending.
+- Actual commits: `e6d73d3` (gate bundle schema, ledger migration, permanent
+  validation, and documentation); final evidence commit pending.
 
 ## Review policy and outcome
 
