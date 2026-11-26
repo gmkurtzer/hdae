@@ -10,6 +10,8 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - Replace gate Markdown files with `<decimal-position>-<slug>/GATE.md` bundles.
 - Allow optional nonempty `tests/`, `fixtures/`, `tools/`, `assets/`,
   `mockups/`, and `evidence/` directories inside a gate.
+- Require mockups to use the `.png` extension, have a PNG signature, and be no
+  larger than 256 KiB each, with dimensions at or below 1600x1200 preferred.
 - Update HDAE and PR/issue-review instructions, examples, and shell commands.
 - Add deterministic repository validation for the gate bundle contract.
 - Migrate every current gate while preserving completed manifest contents.
@@ -45,6 +47,8 @@ Make every HDAE gate a self-contained lifecycle directory with one required
   exactly one required regular file named `GATE.md`.
 - Gate bundles may contain only the optional `tests/`, `fixtures/`, `tools/`,
   `assets/`, `mockups/`, and `evidence/` directories, and none may be empty.
+- Every file under `mockups/` has a `.png` extension, a PNG signature, and a
+  size no greater than 256 KiB.
 - Lifecycle moves move the whole gate directory without changing its basename.
 - Numeric listing, earliest-todo selection, insertion, and next-integer shell
   procedures operate on gate directories, including an empty todo lifecycle.
@@ -59,6 +63,8 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - Run the permanent gate-layout validator against the repository ledger and
   temporary valid and invalid bundle fixtures; expect success only for valid
   layouts.
+- Exercise a valid lightweight PNG plus wrong-extension, invalid-signature, and
+  oversized mockup fixtures; expect only the lightweight PNG to pass.
 - Compare every migrated `GATE.md` with its pre-migration blob from `HEAD`;
   expect byte-for-byte equality for Gates 1 through 11.
 - Exercise the documented list, earliest-todo, and next-integer commands;
@@ -71,6 +77,8 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - Permanent gate-layout tests passed the valid bundle and rejected a flat gate
   file, an empty optional directory, an unsupported directory, and duplicate
   numeric positions; the repository ledger also passed.
+- Mockup fixtures accepted a lightweight `.png` with a PNG signature and
+  rejected a wrong extension, invalid signature, and file larger than 256 KiB.
 - Gates 1 through 11 matched their pre-migration Git blobs byte-for-byte after
   relocation to `GATE.md`; Git recorded every historical relocation as a 100%
   rename.
@@ -92,6 +100,8 @@ Make every HDAE gate a self-contained lifecycle directory with one required
   field.
 - Ruby YAML parsed both canonical and installed skill frontmatters. The final
   gate-layout validator, `make check`, and `git diff --check` all passed.
+- After adding the mockup policy, `make check`, installed/canonical comparison,
+  repository gate validation, and `git diff --check` passed again.
 
 ## Decisions and limitations
 
@@ -108,8 +118,9 @@ Make every HDAE gate a self-contained lifecycle directory with one required
 - Planned commits: gate bundle schema, migration, and validation; final
   documentation, synchronized skills, and evidence.
 - Actual commits: `e6d73d3` (gate bundle schema, ledger migration, permanent
-  validation, and documentation); `e203f86` (migration evidence); this commit
-  (installed-copy synchronization and final evidence).
+  validation, and documentation); `e203f86` (migration evidence); `f3f457b`
+  (installed-copy synchronization and final evidence); this commit (lightweight
+  PNG mockup policy and enforcement).
 
 ## Review policy and outcome
 

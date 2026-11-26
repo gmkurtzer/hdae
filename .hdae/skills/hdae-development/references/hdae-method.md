@@ -75,7 +75,7 @@ hdae/
 |       |-- fixtures/    # optional and nonempty
 |       |-- tools/       # optional and nonempty
 |       |-- assets/      # optional and nonempty
-|       |-- mockups/     # optional and nonempty
+|       |-- mockups/     # optional; nonempty, PNG only, at most 256 KiB each
 |       `-- evidence/    # optional and nonempty
 |-- gates-done/
 `-- gates-deferred/
@@ -108,6 +108,10 @@ rename only that whole gate directory; never reorder a closed gate.
 `GATE.md` is the single authoritative manifest. Create optional `tests/`,
 `fixtures/`, `tools/`, `assets/`, `mockups/`, and `evidence/` directories only
 when they contain gate-specific material. Do not create empty placeholders.
+Every file under `mockups/` must use the `.png` extension, have a PNG signature,
+and be no larger than 256 KiB; prefer dimensions at or below 1600x1200. Put
+higher-fidelity material that does not belong in Git in an external artifact
+and link it from `GATE.md`.
 Gate-local tests and tools support that gate's verification or investigation;
 permanent regression tests belong in the project's normal test suite, and
 reusable tools belong in a shared project location. Link files from `GATE.md`

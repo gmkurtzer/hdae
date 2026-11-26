@@ -60,6 +60,26 @@ for lifecycle in gates-todo gates-done gates-deferred; do
                 fail "$child must be a directory"
             find "$child" -mindepth 1 -print -quit | grep -q . || \
                 fail "$child must not be empty"
+            if [ "$child_name" = mockups ]; then
+                mockup_files=$gate_check_dir/mockup-files
+                find "$child" -mindepth 1 -type f -print >"$mockup_files"
+                while IFS= read -r mockup; do
+                    case "$mockup" in
+                        *.png) ;;
+                        *) fail "$mockup must use the .png extension" ;;
+                    esac
+                    signature=$(od -An -tx1 -N8 "$mockup" | tr -d ' \n')
+                    [ "$signature" = 89504e470d0a1a0a ] || \
+                        fail "$mockup must be a PNG file"
+                    size=$(wc -c <"$mockup" | tr -d ' ')
+                    [ "$size" -le 262144 ] || \
+                        fail "$mockup exceeds the 256 KiB limit: $mockup"
+                done <"$mockup_files"
+                unsupported=$(find "$child" -mindepth 1 ! -type d ! -type f \
+                    -print -quit)
+                [ -z "$unsupported" ] || \
+                    fail "$unsupported must be a regular PNG file"
+            fi
         done <"$children"
     done <"$entries"
 done
@@ -71,4 +91,3 @@ awk -F '\t' '
     }
     END { exit duplicate }
 ' "$positions"
-

@@ -176,8 +176,11 @@ Keep completed work, remaining work, criteria, verification plan, evidence,
 decisions, limitations, and review policy in `GATE.md`. A gate may also contain
 nonempty `tests/`, `fixtures/`, `tools/`, `assets/`, `mockups/`, and `evidence/`
 directories when gate-specific material needs them; never create empty optional
-directories. Put permanent regression tests in the project's normal test suite
-and shared tools outside individual gates. A technically passed gate remains in
+directories. Keep `mockups/` Git-friendly: every file must use the `.png`
+extension, have a PNG signature, and be no larger than 256 KiB; prefer
+dimensions at or below 1600x1200. Put permanent
+regression tests in the project's normal test suite and shared tools outside
+individual gates. A technically passed gate remains in
 `gates-todo/` until it reaches its confirmed review boundary: explicit human
 acceptance for a checkpoint gate or automatic closure for a delegated gate.
 Every directory in `gates-done/` is a locked historical record: never edit,

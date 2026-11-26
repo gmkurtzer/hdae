@@ -31,6 +31,9 @@ gate name. `GATE.md` is the authoritative manifest. Optional nonempty `tests/`,
 `fixtures/`, `tools/`, `assets/`, `mockups/`, and `evidence/` directories hold
 gate-specific support material. Gate manifests must not duplicate path-derived
 facts in identifiers, ordering fields, or gate indexes.
+Files under `mockups/` use the `.png` extension, have a PNG signature, and are
+no larger than 256 KiB each; dimensions at or below 1600x1200 are preferred so
+gate bundles remain Git-friendly.
 
 ## Invariants
 
@@ -42,6 +45,8 @@ facts in identifiers, ordering fields, or gate indexes.
 - Decimal positions are unique and unnecessary trailing zeros are forbidden.
 - Every gate directory contains `GATE.md`; optional gate directories are absent
   unless they contain material.
+- Every file under a gate's `mockups/` directory uses the `.png` extension, has
+  a PNG signature, and is no larger than 256 KiB.
 - Moving a gate between lifecycle states moves its complete directory without
   changing the directory basename.
 - Every acceptance criterion has deterministic planned verification where

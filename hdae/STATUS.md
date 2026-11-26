@@ -9,7 +9,8 @@
   checkpoint acceptance
 - Last evidence: canonical and installed skill trees match; both discovery
   roots link to the installed skills; the obsolete installer copy and metadata
-  are absent; skill YAML parsing, the gate-layout validator, `make check`, and
+  are absent; mockup fixtures enforce PNG signatures and the 256 KiB maximum;
+  skill YAML parsing, the gate-layout validator, `make check`, and
   `git diff --check` passed
 - Open decisions or limitations: use current `main` for this work; preserve
   Gates 1 through 11 manifest contents byte-for-byte during migration; do not

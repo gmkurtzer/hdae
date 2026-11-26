@@ -23,9 +23,11 @@ expect_failure() {
 
 valid=$test_root/valid
 new_ledger "$valid"
-mkdir -p "$valid/gates-todo/1-project-foundation/tools"
+mkdir -p "$valid/gates-todo/1-project-foundation/tools" \
+    "$valid/gates-todo/1-project-foundation/mockups"
 printf '%s\n' '# Project foundation' >"$valid/gates-todo/1-project-foundation/GATE.md"
 printf '%s\n' '#!/bin/sh' >"$valid/gates-todo/1-project-foundation/tools/check.sh"
+printf '\211PNG\r\n\032\n' >"$valid/gates-todo/1-project-foundation/mockups/screen.png"
 "$validator" "$valid"
 
 flat=$test_root/flat
@@ -45,6 +47,29 @@ mkdir -p "$unknown_entry/gates-todo/1-invalid/notes"
 printf '%s\n' '# Invalid' >"$unknown_entry/gates-todo/1-invalid/GATE.md"
 printf '%s\n' 'unexpected' >"$unknown_entry/gates-todo/1-invalid/notes/note.txt"
 expect_failure "$unknown_entry"
+
+non_png_mockup=$test_root/non-png-mockup
+new_ledger "$non_png_mockup"
+mkdir -p "$non_png_mockup/gates-todo/1-invalid/mockups"
+printf '%s\n' '# Invalid' >"$non_png_mockup/gates-todo/1-invalid/GATE.md"
+printf '%s\n' 'not a PNG' >"$non_png_mockup/gates-todo/1-invalid/mockups/screen.jpg"
+expect_failure "$non_png_mockup"
+
+invalid_png_mockup=$test_root/invalid-png-mockup
+new_ledger "$invalid_png_mockup"
+mkdir -p "$invalid_png_mockup/gates-todo/1-invalid/mockups"
+printf '%s\n' '# Invalid' >"$invalid_png_mockup/gates-todo/1-invalid/GATE.md"
+printf '%s\n' 'not a PNG' >"$invalid_png_mockup/gates-todo/1-invalid/mockups/screen.png"
+expect_failure "$invalid_png_mockup"
+
+large_mockup=$test_root/large-mockup
+new_ledger "$large_mockup"
+mkdir -p "$large_mockup/gates-todo/1-invalid/mockups"
+printf '%s\n' '# Invalid' >"$large_mockup/gates-todo/1-invalid/GATE.md"
+printf '\211PNG\r\n\032\n' >"$large_mockup/gates-todo/1-invalid/mockups/screen.png"
+dd if=/dev/zero bs=262145 count=1 >>\
+    "$large_mockup/gates-todo/1-invalid/mockups/screen.png" 2>/dev/null
+expect_failure "$large_mockup"
 
 duplicate=$test_root/duplicate
 new_ledger "$duplicate"
