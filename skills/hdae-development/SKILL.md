@@ -17,7 +17,10 @@ gate while returning architectural and product decisions to the human.
 
 Read repository instructions and inspect the current project before proposing
 new structure. Preserve useful existing plans, tests, terminology, and decision
-records rather than creating parallel documents.
+records rather than creating parallel documents. When running HDAE on a local
+or non-GPT model, also read
+[references/local-models.md](references/local-models.md) for runtime guardrails
+and tuning notes.
 
 ## Select the operation
 
